@@ -1,122 +1,95 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [city, setCity] = useState(''); //Käyttäjän syöttämä kaupunki
+  const [weatherData, setWeatherData] = useState(null); //Tällä haetaan säätiedot apista.
+  const [error, setError] = useState(null); //Vrihe ilmoitus jos kaupunkia tai apia ei löydy.
+  const [loading, setLoading] = useState(false); //Kertoo tilan: onko haku käynnissa vai ei.
+
+  const handleSearch = async (e) => { //pyytää apin tiedot ja hakee ne
+    e.preventDefault(); 
+    setLoading(true);
+    setError(null);
+
+    //virheen käsittely ja apin haku
+    try {
+      // Hakee kaupungin koordinaatit käyttäen open-meteo apia
+      const geoRes = await fetch(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fi&format=json`
+      );
+      const geoData = await geoRes.json(); //data jsoniksi
+
+      if (!geoRes.ok || !geoData.results?.length) { 
+        throw new Error('Kaupunkia ei löytynyt.'); //Jos kaupunkia ei löydy, annetaan virhe
+      }
+
+      const { latitude, longitude, name, country } = geoData.results[0]; //Hakee koordinaatit ja kaupungin nimen
+      // Hakee säätiedot käyttäen open-meteo apia
+      const weatherRes = await fetch(
+        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto`
+      );
+      const weatherJson = await weatherRes.json(); //data jsoniksi
+
+      // Tarkistaa, onko haku onnistunut
+      if (!weatherRes.ok) {
+        throw new Error(weatherJson.error || 'Sään hakeminen epäonnistui.'); //Jos haku epäonnistuu, antaa virheilmoitusta.
+      }
+      // Päivittää säätiedot tilaan
+      setWeatherData({
+        name: `${name}, ${country}`,
+        current: weatherJson.current_weather,
+        daily: weatherJson.daily,
+      });
+    
+    } catch (err) {
+      setError(err.message || 'An error occurred while fetching the weather data.'); 
+      setWeatherData(null);
+    } finally { //lopettaa lataustilan, riippumatta onnistuiko se vai ei.
+      setLoading(false);
+    }
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="weather-container">
+      <h1>Sääennuste</h1>
+      <form onSubmit={handleSearch} className="search-box">
+        <input
+          type="text"
+          placeholder="Syötä kaupunki (esim. Helsinki)"
+          value={city}
+          onChange={(e) => setCity(e.target.value)}
+        />
+        <button type="submit" className="weather-button">Hae</button>
+      </form>
+      {loading && <p className="loading-text">Haetaan säätietoja...</p>}
+      {error && <p className="error-text">{error}</p>}
 
-      <div className="ticks"></div>
+      {weatherData && (
+        <div className="weather-info">
+          <div className="weather-results">
+            <h2>{weatherData.name}</h2>
+            <div className="temp-display">{weatherData.current.temperature}°C</div>
+            <p>Tuulen nopeus: {weatherData.current.windspeed} m/s</p>
+            <p>Tuulen suunta: {weatherData.current.winddirection}°</p>
+            <p>Säätila: {weatherData.current.weathercode}</p>
+          </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <div className="forecast-grid">
+            {weatherData.daily.time.slice(0, 3).map((date, index) => (
+              <div key={date} className="forecast-card">
+                <p className="forecast-date">{date}</p>
+                <p>Max: {weatherData.daily.temperature_2m_max[index]}°C</p>
+                <p>Min: {weatherData.daily.temperature_2m_min[index]}°C</p>
+                <p>Säätila: {weatherData.daily.weathercode[index]}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;
+  
