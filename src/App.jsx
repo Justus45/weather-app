@@ -59,6 +59,7 @@ function App() {
           placeholder="Syötä kaupunki (esim. Helsinki)"
           value={city}
           onChange={(e) => setCity(e.target.value)}
+          className="search-input"
         />
         <button type="submit" className="weather-button">Hae</button>
       </form>
@@ -66,8 +67,8 @@ function App() {
       {error && <p className="error-text">{error}</p>}
 
       {weatherData && (
-        <div className="weather-info">
-          <div className="weather-results">
+        <div className="weather-results">
+          <div className="current-weather">
             <h2>{weatherData.name}</h2>
             <div className="temp-display">{weatherData.current.temperature}°C</div>
             <p>Tuulen nopeus: {weatherData.current.windspeed} m/s</p>
