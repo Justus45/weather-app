@@ -1,21 +1,6 @@
-<<<<<<< HEAD
-# React + Vite
+Sovelluksen toteutus: Toteutettu reactilla, käyttäen hookeja esim. userstate. Ulko asuun en tässä projektissa käyttänyt valmiita css-frameworkkeja vaan css on tehty perinteisellä tyylillä.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Käyttäjän vuorovaikutus: Käyttäjä kirjoittaa hakukenttään kaupungin nimen ja lähettää hae-painikkeella lomakkeen tiedot. Käyttäjälle kerrotaan dynaamisesti, että sovellus hakee parhaillaan tietoja sään tilasta. Sovelluksessa on virheenkäsittely, minkä ansiosta sovellus ilmoittaa mahdollisista virheistä, jos kaupunkia ei vaikka löydy. Kun haku onnistuu sovellus tulostaa näytölle paneelin, missä on kyseisen kaupungin nykyisen lämpötilan, tuulitiedot, tekstiksi muunnetun säätilan sekä visuaalisen 3 päivän ennustekorttirivistön maksimi- ja minimilämpötiloineen.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# weather-app
-yksinkertainen sää sovellus käyttäen API-rajapintaa, reactia, html, css ja js
->>>>>>> 389a67237b1d376020c010c1e8bc0525933b71f8
+Linkitys oppimistavoitteisiin:
+Käyttöliittymä on rakenettu reactilla. Usestate ohjaa komponentin muutoksia dynaamisesti.
