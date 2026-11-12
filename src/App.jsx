@@ -1,7 +1,31 @@
 import { useState } from 'react'
 import './App.css'
 
+
 function App() {
+  // Hakutaulukko yhdistää apin sääkoodit kuvaaviin nimiin. Tämän avulla käyttäjä näkee nimen eikä suoraan apista otettua numerosarjaa.
+  const weatherMap = {
+  0: { text: 'Selkeä taivas' },
+  1: { text: 'Pääosin selkeä' },
+  2: { text: 'Puolipilvinen' },
+  3: { text: 'Pilvistä' },
+  45: { text: 'Sumua' },
+  48: { text: 'Huurresumua' },
+  51: { text: 'Kevyttä tihkusadetta' },
+  53: { text: 'Tihkusadetta' },
+  55: { text: 'Runsasta tihkusadetta' },
+  61: { text: 'Kevyttä vesisadetta' },
+  63: { text: 'Vesisadetta' },
+  65: { text: 'Kovaa vesisadetta' },
+  71: { text: 'Kevyttä lumisadetta' },
+  73: { text: 'Lumisadetta' },
+  75: { text: 'Runsasta lumisadetta' },
+  95: { text: 'Ukkosta' },
+};
+const getWeatherinfo = (code) => {
+    return weatherMap[code] || { text: 'Vaihteleva sää' };
+  };
+
   const [city, setCity] = useState(''); //Käyttäjän syöttämä kaupunki
   const [weatherData, setWeatherData] = useState(null); //Tällä haetaan säätiedot apista.
   const [error, setError] = useState(null); //Vrihe ilmoitus jos kaupunkia tai apia ei löydy.
@@ -11,7 +35,6 @@ function App() {
     e.preventDefault(); 
     setLoading(true);
     setError(null);
-
     //virheen käsittely ja apin haku
     try {
       // Hakee kaupungin koordinaatit käyttäen open-meteo apia
@@ -73,7 +96,7 @@ function App() {
             <div className="temp-display">{weatherData.current.temperature}°C</div>
             <p>Tuulen nopeus: {weatherData.current.windspeed} m/s</p>
             <p>Tuulen suunta: {weatherData.current.winddirection}°</p>
-            <p>Säätila: {weatherData.current.weathercode}</p>
+            <p>Säätila: {getWeatherinfo(weatherData.current.weathercode).text}</p>
           </div>
 
           <div className="forecast-grid">
@@ -82,7 +105,7 @@ function App() {
                 <p className="forecast-date">{date}</p>
                 <p>Max: {weatherData.daily.temperature_2m_max[index]}°C</p>
                 <p>Min: {weatherData.daily.temperature_2m_min[index]}°C</p>
-                <p>Säätila: {weatherData.daily.weathercode[index]}</p>
+                <p>Säätila: {getWeatherinfo(weatherData.daily.weathercode[index]).text}</p>
               </div>
             ))}
           </div>
