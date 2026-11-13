@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import logoImg from './assets/logo1.png'
 import './App.css'
 
 
@@ -79,61 +80,83 @@ const getWeatherinfo = (code) => {
     fetchWeather('Helsinki');
   }, []);
 
+  // Käyttäjän syöttämän kaupungin haku
   const handleSearch = async (e) => {
     e.preventDefault();
     fetchWeather(city);
   };
   return (
-    <div className="weather-container">
-      <h1>Sääennuste</h1>
-      <form onSubmit={handleSearch} className="search-box">
-        <input
-          type="text"
-          placeholder="Syötä kaupunki (esim. Helsinki)"
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-          className="search-input"
-        />
-        <button type="submit" className="weather-button">Hae</button>
-      </form>
-      {!weatherData && !loading && (
+    <div className="app-container">
+      <header className="navbar">
+        <div className="logo-container">
+        <img src={logoImg} alt="Logo" className="logo" />
+        <h3 className="app-title">Sääsovellus</h3>
+        </div>
+        <form onSubmit={handleSearch} className="nav-search-box">
+          <input
+            type="text"
+            placeholder="Hae kaupunkia..."
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            className="search-input"
+          />
+          <button type="submit" className="weather-button">Hae</button>
+        </form>
+      </header>
+      <main className="main-content">
         <div className="quick-search">
-          <p className="quick-search-label">Voit myös hakea säätietoja nopeasti näistä kaupungeista:</p>
+          <span className="quick-label">Pikahaku:</span>
           <div className="quick-search-buttons">
             <button type="button" onClick={() => fetchWeather('Helsinki')} className="quick-btn">Helsinki</button>
             <button type="button" onClick={() => fetchWeather('Kuopio')} className="quick-btn">Kuopio</button>
             <button type="button" onClick={() => fetchWeather('Oulu')} className="quick-btn">Oulu</button>
             <button type="button" onClick={() => fetchWeather('Joensuu')} className="quick-btn">Joensuu</button>
-            </div>
-          </div>
-
-
-      )}
-      {loading && <p className="loading-text">Haetaan säätietoja...</p>}
-      {error && <p className="error-text">{error}</p>}
-
-      {weatherData && (
-        <div className="weather-results">
-          <div className="current-weather">
-            <h2>{weatherData.name}</h2>
-            <div className="temp-display">{weatherData.current.temperature}°C</div>
-            <p>Tuulen nopeus: {weatherData.current.windspeed} m/s</p>
-            <p>Tuulen suunta: {weatherData.current.winddirection}°</p>
-            <p>Säätila: {getWeatherinfo(weatherData.current.weathercode).text}</p>
-          </div>
-
-          <div className="forecast-grid">
-            {weatherData.daily.time.slice(0, 3).map((date, index) => (
-              <div key={date} className="forecast-card">
-                <p className="forecast-date">{date}</p>
-                <p>Max: {weatherData.daily.temperature_2m_max[index]}°C</p>
-                <p>Min: {weatherData.daily.temperature_2m_min[index]}°C</p>
-                <p>Säätila: {getWeatherinfo(weatherData.daily.weathercode[index]).text}</p>
-              </div>
-            ))}
           </div>
         </div>
-      )}
+
+        {loading && <p className="loading-text">Haetaan säätietoja...</p>}
+        {error && <p className="error-text">{error}</p>}
+
+        {weatherData && !loading && (
+          <div className="weather-dashboard">
+            <div className="current-weather">
+              <h2>{weatherData.name}</h2>
+              <div className="temp-display">{weatherData.current.temperature}°C</div>
+              
+              <div className="weather-details-grid">
+                <div className="detail-item">
+                  <span>Tuulen nopeus</span>
+                  <strong>{weatherData.current.windspeed} m/s</strong>
+                </div>
+                <div className="detail-item">
+                  <span>Tuulen suunta</span>
+                  <strong>{weatherData.current.winddirection}°</strong>
+                </div>
+                <div className="detail-item" style={{ gridColumn: 'span 2' }}>
+                  <span>Säätila</span>
+                  <strong>{getWeatherinfo(weatherData.current.weathercode).text}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="forecast-section">
+              <h3 className="forecast-title">3 päivän ennuste</h3>
+              <div className="forecast-grid">
+                {weatherData.daily.time.slice(0, 3).map((date, index) => (
+                  <div key={date} className="forecast-card">
+                    <p className="forecast-date">{date}</p>
+                    <div className="forecast-temps">
+                      <span className="max">Max: {weatherData.daily.temperature_2m_max[index]}°C</span>
+                      <span className="min">Min: {weatherData.daily.temperature_2m_min[index]}°C</span>
+                    </div>
+                    <p className="forecast-text">{getWeatherinfo(weatherData.daily.weathercode[index]).text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
     </div>
   );
 }
