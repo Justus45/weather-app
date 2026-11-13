@@ -94,6 +94,7 @@ h1 {
   font-weight: 600;
   padding: 12px;
   border-radius: 10px;
+  margin-top: 20px;
 }
 
 .loading-text {
@@ -218,6 +219,41 @@ h1 {
   margin: 4px 0 0 0;
 }
 
+.quick-search {
+  text-align: center;
+  margin-top: 10px;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.quick-search-label {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
+.quick-search-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quick-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f8fafc;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+   
+}
+
+.quick-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(56, 189, 248, 0.4);
+}
 @media (max-width: 600px) {
   body {
     align-items: flex-start;

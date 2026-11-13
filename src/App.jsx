@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 
@@ -30,16 +30,18 @@ const getWeatherinfo = (code) => {
   const [weatherData, setWeatherData] = useState(null); //Tällä haetaan säätiedot apista.
   const [error, setError] = useState(null); //Vrihe ilmoitus jos kaupunkia tai apia ei löydy.
   const [loading, setLoading] = useState(false); //Kertoo tilan: onko haku käynnissa vai ei.
-
-  const handleSearch = async (e) => { //pyytää apin tiedot ja hakee ne
-    e.preventDefault(); 
+// Funktio hakee säätiedot käyttäjän syöttämän kaupungin perusteella
+  const fetchWeather = async (targetCity) => { 
+    if (!targetCity.trim()) return;
+    setCity(targetCity);
     setLoading(true);
     setError(null);
+  
     //virheen käsittely ja apin haku
     try {
       // Hakee kaupungin koordinaatit käyttäen open-meteo apia
       const geoRes = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fi&format=json`
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(targetCity)}&count=1&language=fi&format=json`
       );
       const geoData = await geoRes.json(); //data jsoniksi
 
@@ -72,7 +74,15 @@ const getWeatherinfo = (code) => {
       setLoading(false);
     }
   };
+  // Käynnistää haun heti kun sivu latautuu, oletuskaupunkina Helsinki
+  useEffect(() => {
+    fetchWeather('Helsinki');
+  }, []);
 
+  const handleSearch = async (e) => {
+    e.preventDefault();
+    fetchWeather(city);
+  };
   return (
     <div className="weather-container">
       <h1>Sääennuste</h1>
@@ -86,6 +96,19 @@ const getWeatherinfo = (code) => {
         />
         <button type="submit" className="weather-button">Hae</button>
       </form>
+      {!weatherData && !loading && (
+        <div className="quick-search">
+          <p className="quick-search-label">Voit myös hakea säätietoja nopeasti näistä kaupungeista:</p>
+          <div className="quick-search-buttons">
+            <button type="button" onClick={() => fetchWeather('Helsinki')} className="quick-btn">Helsinki</button>
+            <button type="button" onClick={() => fetchWeather('Kuopio')} className="quick-btn">Kuopio</button>
+            <button type="button" onClick={() => fetchWeather('Oulu')} className="quick-btn">Oulu</button>
+            <button type="button" onClick={() => fetchWeather('Joensuu')} className="quick-btn">Joensuu</button>
+            </div>
+          </div>
+
+
+      )}
       {loading && <p className="loading-text">Haetaan säätietoja...</p>}
       {error && <p className="error-text">{error}</p>}
 
