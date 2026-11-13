@@ -25,3 +25,4 @@ Tehty kattava virheen käsittely: try, catch, finally.
 Versionhallinta
 
 Githubiin on tehty säännöllisesti committeja projektin aikana, jotka löytyvät historiasta
+<img width="3839" height="1969" alt="Näyttökuva 2026-11-13 125326" src="https://github.com/user-attachments/assets/d1e9567c-c025-4b2d-95ad-33aa77fe86b0" />
