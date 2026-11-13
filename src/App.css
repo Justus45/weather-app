@@ -218,6 +218,36 @@ h1 {
   margin: 4px 0 0 0;
 }
 
+@media (max-width: 600px) {
+  body {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .weather-container {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .weather-button {
+    width: 100%
+  }
+
+  .forecast-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .temp-display {
+    font-size: 48px;
+  }
+
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
