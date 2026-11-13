@@ -6,11 +6,11 @@ Toteutettu reactilla (vite), käyttäen hookeja esim. userstate. Ulko asuun en t
 
 Käyttäjän vuorovaikutus
 
-Käyttäjä kirjoittaa hakukenttään kaupungin nimen ja lähettää hae-painikkeella lomakkeen tiedot. Käyttäjälle kerrotaan dynaamisesti, että sovellus hakee parhaillaan tietoja sään tilasta. Sovelluksessa on virheenkäsittely, minkä ansiosta sovellus ilmoittaa mahdollisista virheistä, jos kaupunkia ei vaikka löydy. Kun haku onnistuu sovellus tulostaa näytölle paneelin, missä on kyseisen kaupungin nykyisen lämpötilan, tuulitiedot, tekstiksi muunnetun säätilan sekä visuaalisen 3 päivän ennustekorttirivistön maksimi- ja minimilämpötiloineen.
+Käyttäjä kirjoittaa hakukenttään kaupungin nimen ja lähettää hae-painikkeella lomakkeen tiedot. Käyttäjälle kerrotaan dynaamisesti, että sovellus hakee parhaillaan tietoja sään tilasta. Sovelluksessa on virheenkäsittely, minkä ansiosta sovellus ilmoittaa mahdollisista virheistä, jos kaupunkia ei vaikka löydy. Kun haku onnistuu sovellus tulostaa näytölle paneelin, missä on kyseisen kaupungin nykyisen lämpötilan, tuulitiedot, tekstiksi muunnetun säätilan sekä visuaalisen 3 päivän ennustekorttirivistön maksimi- ja minimilämpötiloineen. Sovelluksessa on otettu huomioon responsiivisuus, mikä tarjoaa käyttäjälle hyvän kokemuksen kaikilla laitteilla,
 
 Linkitys oppimistavoitteisiin
 
-Reaktiivinen käyttöliittymä on rakenettu reactilla. Usestate ohjaa komponentin muutoksia dynaamisesti. Sovellus tekee asynkronisia HTTP-pyyntöjä koodeilla: Async/await ja fetch.
+Reaktiivinen käyttöliittymä on rakenettu reactilla. Usestate ohjaa komponentin muutoksia dynaamisesti. Sovellus tekee asynkronisia HTTP-pyyntöjä koodeilla: Async/await ja fetch. useEffect suoritetaan komponentin latautuessa, jolla vältetään tyhjä sivu sovelluksen avautuessa.
 
 Sovellus käyttää kahta eri ulkoista rajapintaa, linkit niihin:
 
