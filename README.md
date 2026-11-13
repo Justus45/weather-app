@@ -1,6 +1,27 @@
-Sovelluksen toteutus: Toteutettu reactilla, käyttäen hookeja esim. userstate. Ulko asuun en tässä projektissa käyttänyt valmiita css-frameworkkeja vaan css on tehty perinteisellä tyylillä.
+Sääsovellus
 
-Käyttäjän vuorovaikutus: Käyttäjä kirjoittaa hakukenttään kaupungin nimen ja lähettää hae-painikkeella lomakkeen tiedot. Käyttäjälle kerrotaan dynaamisesti, että sovellus hakee parhaillaan tietoja sään tilasta. Sovelluksessa on virheenkäsittely, minkä ansiosta sovellus ilmoittaa mahdollisista virheistä, jos kaupunkia ei vaikka löydy. Kun haku onnistuu sovellus tulostaa näytölle paneelin, missä on kyseisen kaupungin nykyisen lämpötilan, tuulitiedot, tekstiksi muunnetun säätilan sekä visuaalisen 3 päivän ennustekorttirivistön maksimi- ja minimilämpötiloineen.
+Sovelluksen toteutus
 
-Linkitys oppimistavoitteisiin:
-Käyttöliittymä on rakenettu reactilla. Usestate ohjaa komponentin muutoksia dynaamisesti.
+Toteutettu reactilla (vite), käyttäen hookeja esim. userstate. Ulko asuun en tässä projektissa käyttänyt valmiita css-frameworkkeja vaan css on tehty perinteisellä tyylillä. Värimaailma on tehty käyttäen linear-gradienttia luomaan visuaalisesti hienomman. Itse en niitä yleensä hirveästi tykkää käyttää, mutta menkööt tämä poikkeuksena.
+
+Käyttäjän vuorovaikutus
+
+Käyttäjä kirjoittaa hakukenttään kaupungin nimen ja lähettää hae-painikkeella lomakkeen tiedot. Käyttäjälle kerrotaan dynaamisesti, että sovellus hakee parhaillaan tietoja sään tilasta. Sovelluksessa on virheenkäsittely, minkä ansiosta sovellus ilmoittaa mahdollisista virheistä, jos kaupunkia ei vaikka löydy. Kun haku onnistuu sovellus tulostaa näytölle paneelin, missä on kyseisen kaupungin nykyisen lämpötilan, tuulitiedot, tekstiksi muunnetun säätilan sekä visuaalisen 3 päivän ennustekorttirivistön maksimi- ja minimilämpötiloineen.
+
+Linkitys oppimistavoitteisiin
+
+Reaktiivinen käyttöliittymä on rakenettu reactilla. Usestate ohjaa komponentin muutoksia dynaamisesti. Sovellus tekee asynkronisia HTTP-pyyntöjä koodeilla: Async/await ja fetch.
+
+Sovellus käyttää kahta eri ulkoista rajapintaa, linkit niihin:
+
+Käytetään kaupunkien koordinaattien löytämiseen:
+https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fi&format=json
+
+Käytetään säätietojen löytämiseen:
+https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto
+
+Tehty kattava virheen käsittely: try, catch, finally.
+
+Versionhallinta
+
+Githubiin on tehty säännöllisesti committeja projektin aikana, jotka löytyvät historiasta
